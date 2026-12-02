@@ -315,3 +315,21 @@ test("About page and Atlas case study use approved public navigation", () => {
   assert.doesNotMatch(about, /Phillip Chen|David Ryu/u);
   assert.ok(fs.existsSync(new URL("../public/assets/orange-atlas-overview.png", import.meta.url)));
 });
+
+test("Atlas public link previews expose branding only and link to protected dashboards", () => {
+  const scopes = [
+    ["orange", "https://orange-county-2026-results.californiatalks.org/atlas.html"],
+    ["combined", "https://post-election-2026-results.californiatalks.org/atlas.html"],
+  ];
+  for (const [scope, protectedUrl] of scopes) {
+    const page = fs.readFileSync(new URL(`../public/atlas-previews/${scope}.html`, import.meta.url), "utf8");
+    const image = fs.readFileSync(new URL(`../public/atlas-previews/${scope}.png`, import.meta.url));
+    assert.ok(page.includes(protectedUrl));
+    assert.match(page, /property="og:image"/u);
+    assert.match(page, /summary_large_image/u);
+    assert.match(page, /authorized email address/u);
+    assert.doesNotMatch(page, /\/api\/exit\/|\/downloads\//u);
+    assert.equal(image.readUInt32BE(16), 1200);
+    assert.equal(image.readUInt32BE(20), 630);
+  }
+});
