@@ -307,11 +307,11 @@ test("About page and Atlas case study use approved public navigation", () => {
   const home = fs.readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
   const about = fs.readFileSync(new URL("../public/about.html", import.meta.url), "utf8");
   assert.match(home, /id="case-studies"/u);
-  assert.match(home, /href="https:\/\/master-atlas-2026-results\.californiatalks\.org\/atlas\.html">Open the secure Atlas/u);
+  assert.match(home, /href="https:\/\/atlas-2026\.californiatalks\.org\/atlas\.html">Open the Atlas/u);
   assert.match(home, /Three-County Master Atlas/u);
   assert.match(home, /<strong>1,236<\/strong><span>Completed interviews<\/span>/u);
   assert.match(home, /<strong>19<\/strong><span>Assembly districts<\/span>/u);
-  assert.match(home, /Authorized sign-in required/u);
+  assert.doesNotMatch(home, /sign-in required|secure Atlas|master-atlas-2026-results/iu);
   assert.doesNotMatch(home, /Explore the public showcase|orange-county-2026-results\.californiatalks\.org/u);
   assert.doesNotMatch(home, /Available for public display|case-study-orange-atlas\.html/u);
   assert.match(about, /Founded in 2018 by Ali Navid/u);
