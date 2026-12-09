@@ -318,7 +318,8 @@ test("About page and Atlas case study use approved public navigation", () => {
   assert.match(about, /local, state and federal levels/u);
   assert.match(about, /40 Under 40/u);
   assert.doesNotMatch(about, /Phillip Chen|David Ryu/u);
-  assert.ok(fs.existsSync(new URL("../public/assets/master-atlas-overview-stats.png", import.meta.url)));
+  assert.match(home, /src="\/assets\/master-atlas-public-overview\.png"/u);
+  assert.ok(fs.existsSync(new URL("../public/assets/master-atlas-public-overview.png", import.meta.url)));
 });
 
 test("Atlas public link previews expose branding only and link to protected dashboards", () => {
